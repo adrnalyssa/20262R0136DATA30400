@@ -22,14 +22,14 @@ data/category_taxonomy.txt
 ```bash
 bash run.sh
 ```
-This writes `outputs/final_submission.csv`. Total time is about 25 minutes on one L4 GPU.
+This writes `outputs/final_submission.csv`. Total time is about 30 minutes on one L4 GPU.
 Random seeds are fixed to 42 for Python, NumPy and PyTorch.
 
 ## Pipeline
 | Step | Script | What it does |
 |---|---|---|
 | 1 | `src/bm25.py --expand` | BM25 (k1=1.2, b=0.75). Query = the 5 reviews joined. Each product document = title (x2) + store + features + description, plus the reviews of that product in `train_gold.json`. |
-| 2 | `src/finetune.py` | Fine-tunes `facebook/contriever-msmarco` (MS MARCO only, no Amazon data). Query vector = mean of the 5 review embeddings. List-wise softmax loss over in-batch negatives (review group to product), plus an auxiliary review-group to review-group loss. 2 epochs, batch 32, lr 2e-5. |
+| 2 | `src/finetune.py` | Fine-tunes `facebook/contriever-msmarco` (MS MARCO only, no Amazon data). Query vector = mean of the 5 review embeddings. List-wise softmax loss over in-batch negatives (review group to product), plus an auxiliary review-group to review-group loss. Final model: all 20,000 training instances, 3 epochs, batch 32, lr 2e-5 (the 2-epoch run on 18,000 instances with 2,000 held out was used for validation). |
 | 3 | `src/dense.py` | Encodes catalog and test reviews with the fine-tuned model and retrieves the top 100 by cosine similarity. |
 | 4 | `src/hybrid.py` | Weighted reciprocal rank fusion of BM25 and dense top-100 lists, alpha = 0.3 for BM25. |
 
