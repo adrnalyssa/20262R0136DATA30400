@@ -52,4 +52,4 @@ The pipeline makes no external LLM API calls, and no review text was sent to any
 
 ## Analysis scripts
 - `python src/case_study.py` picks success and failure examples from the held-out split (needs `outputs/emb_ft.pt` from `python src/dense.py --model outputs/ft_contriever-msmarco --name ft` and `outputs/bm25_exp_val_top100.npz` from `python src/bm25.py --expand`)
-- `python make_figure.py` draws the framework figure (`docs/framework.png`)
+- `cd docs && python make_figure.py` draws the framework figure (`docs/framework.png`)
