@@ -16,5 +16,5 @@ python src/dense.py --model outputs/ft_contriever-msmarco --name ft --ws 0
 # 4. Weighted reciprocal rank fusion: 0.3 * BM25 + 0.7 * dense
 python src/hybrid.py --a bm25_exp --b dense_ft_w0.0 --alphas 0.3
 
-cp "outputs/hybrid_bm25_exp+dense_ft_w0.0_a0.3_submission.csv" outputs/studentID_final.csv
-echo "Final submission: outputs/studentID_final.csv"
+cp "outputs/hybrid_bm25_exp+dense_ft_w0.0_a0.3_submission.csv" outputs/2024320350_final.csv
+echo "Final submission: outputs/2024320350_final.csv"
