@@ -22,7 +22,7 @@ data/category_taxonomy.txt
 ```bash
 bash run.sh
 ```
-This writes `outputs/studentID_final.csv`. Total time is about 25 minutes on one L4 GPU.
+This writes `outputs/final_submission.csv`. Total time is about 25 minutes on one L4 GPU.
 Random seeds are fixed to 42 for Python, NumPy and PyTorch.
 
 ## Pipeline
