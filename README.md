@@ -40,3 +40,12 @@ Random seeds are fixed to 42 for Python, NumPy and PyTorch.
 
 ## LLM usage
 The pipeline makes no external LLM API calls, and no review text was sent to any external LLM service.
+
+## Results (Kaggle public leaderboard, Recall@10)
+| Method | Recall@10 |
+|---|---|
+| BM25 (metadata) | 0.443 |
+| BM25 + training reviews | 0.487 |
+| Dense, contriever-msmarco (no fine-tuning) | 0.393 |
+| Fine-tuned contriever (all data, 3 epochs) | 0.619 |
+| **Hybrid RRF, BM25 + fine-tuned (alpha 0.3), final** | **0.678** |
