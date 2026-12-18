@@ -49,3 +49,7 @@ The pipeline makes no external LLM API calls, and no review text was sent to any
 | Dense, contriever-msmarco (no fine-tuning) | 0.393 |
 | Fine-tuned contriever (all data, 3 epochs) | 0.619 |
 | **Hybrid RRF, BM25 + fine-tuned (alpha 0.3), final** | **0.678** |
+
+## Analysis scripts
+- `python src/case_study.py` picks success and failure examples from the held-out split (needs `outputs/emb_ft.pt` from `python src/dense.py --model outputs/ft_contriever-msmarco --name ft` and `outputs/bm25_exp_val_top100.npz` from `python src/bm25.py --expand`)
+- `python make_figure.py` draws the framework figure (`docs/framework.png`)
